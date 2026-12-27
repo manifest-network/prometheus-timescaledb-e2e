@@ -345,14 +345,13 @@ SELECT ok(
   'api.get_agg_fdv() returns row when total_supply exists but power_conversion missing (LEFT JOIN regression test)'
 );
 
--- The value should be 0 (total_supply * 0) since power_conversion is missing
 SELECT ok(
   (SELECT value::NUMERIC FROM api.get_agg_fdv(
     'mainnet', '1 minute',
     date_trunc('minute', now()) + interval '59 minutes',
     date_trunc('minute', now()) + interval '61 minutes'
-  )) = 0,
-  'api.get_agg_fdv() returns 0 when power_conversion missing (expected behavior)'
+  )) IS NULL,
+  'api.get_agg_fdv() keeps NULL when power_conversion is missing'
 );
 
 -- Cleanup test data
@@ -446,14 +445,13 @@ SELECT ok(
   'api.get_agg_market_cap() returns row when total_supply exists but power_conversion missing (LEFT JOIN regression test)'
 );
 
--- The value should be 0 since power_conversion is missing
 SELECT ok(
   (SELECT value::NUMERIC FROM api.get_agg_market_cap(
     'mainnet', '1 minute',
     date_trunc('minute', now()) + interval '119 minutes',
     date_trunc('minute', now()) + interval '121 minutes'
-  )) = 0,
-  'api.get_agg_market_cap() returns 0 when power_conversion missing (expected behavior)'
+  )) IS NULL,
+  'api.get_agg_market_cap() keeps NULL when power_conversion is missing'
 );
 
 -- Cleanup test data

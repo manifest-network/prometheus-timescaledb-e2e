@@ -148,6 +148,11 @@ Available at `http://localhost:3000/rpc/<function_name>`
 | `get_all_latest_mainnet_metrics` | All latest mainnet values |
 | `get_excluded_addresses` | Excluded address list |
 
+For FDV and market cap, a bucket with supply data but no conversion sample
+has a JSON `null` value. A measured zero remains `"0"`. This applies to the
+aggregate, latest and combined token metrics endpoints. Clients should keep
+the timestamp and show a gap for `null` without carrying forward an older price.
+
 ### Example API Calls
 
 ```bash
@@ -171,6 +176,7 @@ Migrations are managed by [golang-migrate](https://github.com/golang-migrate/mig
 | `002_init_aggregates` | Continuous aggregates and refresh policies |
 | `003_init_api_functions` | API functions for PostgREST |
 | `004_init_performance` | Indexes and compression policies |
+| `005_valuation_gaps` | Preserve missing FDV and market cap inputs as null |
 
 ### Running Migrations Manually
 
